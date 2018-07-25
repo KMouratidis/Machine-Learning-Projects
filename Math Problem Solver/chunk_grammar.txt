@@ -1,0 +1,14 @@
+grammar = """
+    ARRAY: {<CD><CD>+}
+    ARTH_EXPR: {<CD|ARRAY><NN.>}
+    NP: {<NN|VB><DT><NN.?>}
+    GOAL1: {<IN><CD><NN>}
+    TARGET: {<NP><GOAL1>}
+    ACTION: {<NN.><VB.><CD|ARRAY>}
+    MATH_PHRASE: {<MATH_OP><NN>}
+    MATH_EXPR: {<MATH_PHRASE><IN><CD>}
+    MATH_EXPR: {<MATH_OP><IN><ARTH_EXPR>}
+    EQUALITY: {<MATH_EXPR><VBZ><CD>}
+    
+   
+"""
